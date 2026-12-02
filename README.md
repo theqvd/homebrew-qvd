@@ -1,8 +1,14 @@
 # Homebrew tap for QVD
 
-The QVD Client cask for macOS will be published here with version 5.1.3.
+QVD Client for macOS: Apple silicon, macOS 13 (Ventura) or later.
 
-Requirements: Apple silicon, macOS 13 (Ventura) or later.
+```
+brew install --cask theqvd/qvd/qvd-client
+```
+
+The app has its own X server inside: XQuartz is not needed. It is signed with Developer ID and notarized by Apple.
+
+Uninstall with `brew uninstall --cask qvd-client`, or `brew uninstall --zap --cask qvd-client` to also remove its settings. The saved password stays in the keychain (service `com.theqvd.client`): remove it from Keychain Access.
 
 Source code: https://github.com/theqvd/qvd-client-qt
 
