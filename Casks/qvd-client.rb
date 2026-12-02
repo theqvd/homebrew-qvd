@@ -1,6 +1,6 @@
 cask "qvd-client" do
-  version "5.1.3"
-  sha256 "d4ba527438e9186bd39bf9253db826ae9b2d2953915f63b466d257136af7e91f"
+  version "5.2.0"
+  sha256 "a6ca0e5e0cf94ada00250d564ca9f89dc02883cb6a0b053378fd2068bcb71adb"
 
   url "https://github.com/theqvd/qvd-client-qt/releases/download/v#{version}/QVD_Client-#{version}-macos-arm64.dmg"
   name "QVD Client"
@@ -11,6 +11,16 @@ cask "qvd-client" do
   depends_on macos: :ventura
 
   app "QVD_Client.app"
+
+  # USB (since 5.2.0): the system service com.theqvd.client.usb lives inside the app and the client registers it
+  # with SMAppService. Unregister it before the app is removed, or launchd keeps an orphan entry that cannot start.
+  # It does nothing when no service is registered and never blocks the uninstall.
+  uninstall_preflight_steps do
+    run "QVD_Client.app/Contents/MacOS/QVD_Client", base:         :appdir,
+                                                    args:         ["--unregister-usb-service"],
+                                                    must_succeed: false,
+                                                    print_stderr: false
+  end
 
   # The saved password lives in the keychain (service com.theqvd.client) and zap cannot remove it.
   zap trash: [
