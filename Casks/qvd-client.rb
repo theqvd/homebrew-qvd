@@ -1,6 +1,6 @@
 cask "qvd-client" do
-  version "5.2.0"
-  sha256 "a6ca0e5e0cf94ada00250d564ca9f89dc02883cb6a0b053378fd2068bcb71adb"
+  version "5.2.1"
+  sha256 "b20874ff3f1cdfa6069fae1805e0ac94ec7288d47b1ec8992e19322645c56161"
 
   url "https://github.com/theqvd/qvd-client-qt/releases/download/v#{version}/QVD_Client-#{version}-macos-arm64.dmg"
   name "QVD Client"
